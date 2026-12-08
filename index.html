@@ -227,7 +227,8 @@
       color: var(--muted);
       font-size: .79rem;
     }
-    .portrait-note strong { display: block; color: var(--ink); font-size: .92rem; }
+    .portrait-note strong { display: flex; align-items: center; gap: 9px; color: var(--ink); font-size: .92rem; }
+    .status-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: #2e9b5f; box-shadow: 0 0 0 3px rgba(46, 155, 95, .16); }
 
     /* Tentang */
     .about-section { background: var(--surface); }
@@ -419,7 +420,7 @@
             <img src="assets/foto-profil.jpg" alt="Foto Muthyara Rahma" fetchpriority="high">
             <span class="portrait-fallback" aria-hidden="true">MR</span>
           </div>
-          <div class="portrait-note"><strong data-copy="studentStatus">Mahasiswa · Angkatan 2025</strong><span data-copy="university">Universitas Kuningan</span></div>
+          <div class="portrait-note"><strong><span class="status-dot" aria-hidden="true"></span><span data-copy="studentStatus">Mahasiswa Aktif · Angkatan 2025</span></strong><span data-copy="university">Universitas Kuningan</span></div>
         </div>
       </div>
     </section>
@@ -615,7 +616,7 @@
         skip: "Langsung ke konten", navAbout: "Tentang", navSkills: "Keahlian", navProjects: "Proyek", navCertificate: "Sertifikat", navContact: "Kontak",
         heroEyebrow: "Halo, saya", heroIntro: "Saya araa — mahasiswa yang tertarik pada pemasaran digital dan senang mengubah ide menjadi sesuatu yang bisa dicoba.",
         location: "Kuningan, Jawa Barat", campus: "Universitas Kuningan · Bisnis Digital", contactCta: "Mari terhubung", downloadCv: "Unduh CV",
-        studentStatus: "Mahasiswa · Angkatan 2025", university: "Universitas Kuningan", aboutEyebrow: "Tentang saya",
+        studentStatus: "Mahasiswa Aktif · Angkatan 2025", university: "Universitas Kuningan", aboutEyebrow: "Tentang saya",
         aboutTitle: "Belajar, mencoba, lalu bertumbuh.", aboutQuote: "“Proses belajar yang konsisten dapat menghasilkan karya yang berdampak.”",
         aboutP1: "Saya adalah Muthyara Rahma, mahasiswa Program Studi Bisnis Digital di Universitas Kuningan. Saya memiliki ketertarikan pada pemasaran digital, terutama dalam menjual barang furnitur secara online.",
         aboutP2: "Saat ini saya terus mengasah kemampuan melalui perkuliahan, proyek, dan pengalaman kolaborasi. Saya percaya proses belajar yang konsisten dapat menghasilkan karya yang berdampak.",
@@ -677,7 +678,7 @@
         skip: "Skip to content", navAbout: "About", navSkills: "Skills", navProjects: "Projects", navCertificate: "Certificate", navContact: "Contact",
         heroEyebrow: "Hello, I'm", heroIntro: "I'm araa — a student interested in digital marketing who enjoys turning ideas into things we can try.",
         location: "Kuningan, West Java", campus: "Kuningan University · Digital Business", contactCta: "Let's connect", downloadCv: "Download CV",
-        studentStatus: "Student · Class of 2025", university: "Kuningan University", aboutEyebrow: "About me",
+        studentStatus: "Active Student · Class of 2025", university: "Kuningan University", aboutEyebrow: "About me",
         aboutTitle: "Learn, experiment, and grow.", aboutQuote: "“Consistent learning can lead to work that makes a difference.”",
         aboutP1: "I'm Muthyara Rahma, a Digital Business student at Universitas Kuningan. I'm interested in digital marketing, especially selling furniture online.",
         aboutP2: "I keep developing my skills through coursework, projects, and collaboration. I believe consistent learning can lead to work that makes a difference.",
