@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="Portofolio Muthyara Rahma, mahasiswa Bisnis Digital yang tertarik pada pemasaran digital dan pengembangan ide praktis.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digital Business Student Portfolio — Muthyara Rahma">
+  <meta property="og:description" content="Cerita belajar, proyek, dan minat Muthyara Rahma di bidang Bisnis Digital.">
+  <meta property="og:image" content="assets/foto-profil.jpg">
+  <title>Digital Business Student Portfolio — Muthyara Rahma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5ef;
+      --surface: #fffdf9;
+      --ink: #29231f;
+      --muted: #716961;
+      --line: #e8e1d7;
+      --accent: #bd796f;
+      --accent-dark: #875047;
+      --pink: #f3e3df;
+      --blue: #e2edf0;
+      --sage: #e6ebe2;
+      --shadow: 0 22px 60px rgba(63, 48, 37, .09);
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      --content: 1120px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #211f1d;
+      --surface: #2a2724;
+      --ink: #f5eee7;
+      --muted: #c1b6ab;
+      --line: #49413b;
+      --accent: #e2a39a;
+      --accent-dark: #f2bcb3;
+      --pink: #483532;
+      --blue: #2f3d40;
+      --sage: #343c32;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.7 var(--font-body);
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 10px;
+      left: 10px;
+      padding: 8px 14px;
+      transform: translateY(-160%);
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 14px;
+      color: var(--accent-dark);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 23px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.17; }
+    h1, h2 { font-family: var(--font-display); font-weight: 500; }
+    h1 { margin-bottom: 20px; font-size: clamp(2.8rem, 6vw, 5.25rem); letter-spacing: -.045em; }
+    h2 { margin-bottom: 16px; font-size: clamp(2.1rem, 4vw, 3.2rem); letter-spacing: -.035em; }
+    h3 { margin-bottom: 9px; font-size: 1.1rem; }
+    .muted { color: var(--muted); }
+    .section { padding-block: 100px; }
+    .section-heading { max-width: 650px; margin-bottom: 42px; }
+    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); }
+
+    /* Navigasi */
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+      background: color-mix(in srgb, var(--paper) 91%, transparent);
+      backdrop-filter: blur(16px);
+    }
+    .nav-wrap { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent-dark);
+      font-family: var(--font-display);
+      font-size: 1rem;
+    }
+    .brand-name { font-family: var(--font-display); font-size: .98rem; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); }
+    .nav-links a { color: var(--muted); font-size: .84rem; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-button, .lang-button {
+      display: inline-grid;
+      min-width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .lang-button { width: auto; padding-inline: 12px; border-radius: 99px; font-size: .72rem; font-weight: 700; }
+    .icon-button svg { width: 17px; height: 17px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding-block: clamp(58px, 9vw, 112px) 94px; }
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      width: 310px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      content: "";
+      filter: blur(1px);
+      opacity: .7;
+    }
+    .hero::before { top: 2%; right: -100px; background: radial-gradient(circle, var(--pink), transparent 68%); }
+    .hero::after { bottom: 1%; left: -180px; background: radial-gradient(circle, var(--blue), transparent 70%); }
+    .hero-grid { display: grid; align-items: center; grid-template-columns: 1.12fr .88fr; gap: 45px; }
+    .hero-copy { max-width: 650px; }
+    .hero-name { display: block; color: var(--accent-dark); }
+    .hero-intro { max-width: 560px; margin-bottom: 29px; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.13rem); }
+    .typing-line { display: block; min-height: 1.8em; margin: -7px 0 17px; color: var(--accent-dark); font-size: .98rem; font-weight: 600; }
+    .typing-cursor { display: inline-block; margin-left: 2px; animation: blink .8s steps(2, start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px 18px; margin-bottom: 28px; color: var(--muted); font-size: .88rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-meta svg { width: 15px; height: 15px; color: var(--accent-dark); }
+    .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid var(--accent-dark);
+      border-radius: 99px;
+      background: var(--accent-dark);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--accent); }
+    .button.secondary { background: transparent; color: var(--accent-dark); }
+    .button.secondary:hover { background: var(--pink); }
+    .button svg { width: 16px; height: 16px; }
+    .portrait-wrap { position: relative; width: min(100%, 390px); justify-self: center; }
+    .portrait-halo {
+      position: absolute;
+      inset: 9% -8% -7% 7%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--pink), var(--blue) 65%, var(--sage));
+      transform: rotate(-8deg);
+    }
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      padding: 8px;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .portrait-frame img, .portrait-fallback {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 54% 37%;
+    }
+    .portrait-fallback { display: none; background: var(--pink); color: var(--accent-dark); font: 600 4rem var(--font-display); }
+    .portrait-frame.image-failed img { display: none; }
+    .portrait-frame.image-failed .portrait-fallback { display: grid; }
+    .portrait-note {
+      position: absolute;
+      right: -10px;
+      bottom: 7%;
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: .79rem;
+    }
+    .portrait-note strong { display: block; color: var(--ink); font-size: .92rem; }
+
+    /* Tentang */
+    .about-section { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
+    .about-side { padding-top: 7px; }
+    .about-side .large-note { max-width: 300px; color: var(--accent-dark); font: 500 1.65rem/1.45 var(--font-display); }
+    .about-copy p { margin-bottom: 17px; color: var(--muted); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .education-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-top: 28px;
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+    .education-icon { display: grid; width: 42px; flex: 0 0 42px; aspect-ratio: 1; place-items: center; border-radius: 13px; background: var(--blue); color: var(--accent-dark); }
+    .education-icon svg { width: 20px; height: 20px; }
+    .education-card p { margin: 0; font-size: .9rem; }
+    .education-card strong { display: block; margin-bottom: 3px; color: var(--ink); }
+
+    /* Keahlian */
+    .skills-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; }
+    .skills-head .section-heading { margin-bottom: 37px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
+    .skill-card { min-height: 145px; padding: 20px 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .skill-icon { display: grid; width: 40px; aspect-ratio: 1; margin-bottom: 17px; place-items: center; border-radius: 13px; background: var(--pink); color: var(--accent-dark); }
+    .skill-card:nth-child(2n) .skill-icon { background: var(--blue); }
+    .skill-card:nth-child(3n) .skill-icon { background: var(--sage); }
+    .skill-icon svg { width: 20px; height: 20px; }
+    .skill-card h3 { margin: 0; font-size: .91rem; }
+
+    /* Proyek */
+    .projects-section { background: var(--surface); }
+    .projects-top { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+    .projects-top .section-heading { margin-bottom: 38px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 38px; }
+    .filter-button { padding: 8px 15px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; font-size: .82rem; }
+    .filter-button[aria-pressed="true"] { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
+    .project-card { display: grid; overflow: hidden; grid-template-columns: .82fr 1.18fr; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
+    .project-art { position: relative; display: grid; min-height: 360px; overflow: hidden; place-items: center; background: linear-gradient(145deg, var(--blue), var(--sage)); }
+    .project-art::before, .project-art::after { position: absolute; width: 190px; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--accent-dark) 23%, transparent); border-radius: 50%; content: ""; }
+    .project-art::before { transform: translate(-18px, 7px); }
+    .project-art::after { width: 145px; transform: translate(17px, -10px); }
+    .project-art svg { position: relative; z-index: 1; width: 87px; height: 87px; color: var(--accent-dark); }
+    .project-content { padding: clamp(25px, 5vw, 48px); }
+    .project-tag { display: inline-block; margin-bottom: 16px; padding: 5px 10px; border-radius: 99px; background: var(--pink); color: var(--accent-dark); font-size: .72rem; font-weight: 700; }
+    .project-content h3 { max-width: 520px; font: 500 clamp(1.45rem, 2.5vw, 2rem)/1.25 var(--font-display); }
+    .project-content > p { color: var(--muted); font-size: .93rem; }
+    .project-details { display: grid; gap: 13px; margin-top: 24px; }
+    .project-detail { padding-top: 13px; border-top: 1px solid var(--line); }
+    .project-detail strong { display: block; margin-bottom: 4px; font-size: .78rem; }
+    .project-detail p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .tech-list span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .72rem; }
+
+    /* Sertifikat */
+    .certificate-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 27px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .certificate-info { display: flex; align-items: center; gap: 17px; }
+    .certificate-icon { display: grid; width: 48px; flex: 0 0 48px; aspect-ratio: 1; place-items: center; border-radius: 15px; background: var(--sage); color: var(--accent-dark); }
+    .certificate-icon svg { width: 22px; height: 22px; }
+    .certificate-card h3 { margin-bottom: 5px; }
+    .certificate-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .text-link { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; color: var(--accent-dark); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .text-link svg { width: 16px; height: 16px; }
+
+    /* Kontak */
+    .contact-section { padding-bottom: 86px; }
+    .contact-panel { position: relative; overflow: hidden; padding: clamp(30px, 6vw, 65px); border-radius: 25px; background: var(--pink); }
+    .contact-panel::after { position: absolute; top: -105px; right: -85px; width: 250px; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--accent-dark) 25%, transparent); border-radius: 50%; content: ""; box-shadow: 0 0 0 24px color-mix(in srgb, var(--accent-dark) 7%, transparent), 0 0 0 50px color-mix(in srgb, var(--accent-dark) 5%, transparent); }
+    .contact-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; }
+    .contact-copy p { max-width: 370px; color: var(--muted); }
+    .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .social-links a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid color-mix(in srgb, var(--accent-dark) 28%, transparent); border-radius: 99px; color: var(--accent-dark); font-size: .82rem; font-weight: 600; text-decoration: none; }
+    .social-links svg { width: 16px; height: 16px; }
+    .contact-form { display: grid; gap: 13px; align-content: center; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .contact-form label { display: grid; gap: 6px; color: var(--ink); font-size: .78rem; font-weight: 600; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 11px 13px; border: 1px solid color-mix(in srgb, var(--accent-dark) 22%, transparent); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: .88rem; }
+    .contact-form textarea { min-height: 108px; resize: vertical; }
+    .contact-form .button { justify-self: start; border: 0; cursor: pointer; }
+    .form-note { margin: 0; color: var(--muted); font-size: .74rem; }
+
+    /* Footer */
+    .site-footer { padding-block: 22px; border-top: 1px solid var(--line); }
+    .footer-wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--muted); font-size: .8rem; }
+    .footer-wrap p { margin: 0; }
+    .footer-top { color: var(--accent-dark); text-decoration: none; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .78rem; }
+      .hero-grid { gap: 25px; }
+      .skill-grid { grid-template-columns: repeat(3, 1fr); }
+      .about-grid { gap: 40px; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 75px; }
+      .container { width: min(100% - 36px, var(--content)); }
+      .nav-wrap { min-height: 67px; flex-wrap: wrap; gap: 8px; }
+      .brand-name { font-size: .9rem; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 8px; padding-bottom: 11px; }
+      .nav-links a { font-size: .72rem; }
+      .nav-actions { margin-left: auto; }
+      .icon-button, .lang-button { min-width: 34px; height: 34px; }
+      .lang-button { padding-inline: 10px; }
+      .hero { padding-block: 48px 75px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 37px; }
+      .hero-copy { order: 1; }
+      .portrait-wrap { order: 0; width: min(67vw, 285px); }
+      .hero h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+      .portrait-note { right: -13px; bottom: 4%; }
+      .section { padding-block: 73px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+      .about-side .large-note { max-width: 430px; font-size: 1.45rem; }
+      .skills-head, .projects-top { display: block; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .skill-card { min-height: 125px; padding: 16px; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-art { min-height: 230px; }
+      .project-art::before { width: 155px; }
+      .project-art::after { width: 115px; }
+      .project-art svg { width: 68px; height: 68px; }
+      .project-content { padding: 25px 22px; }
+      .certificate-card { align-items: flex-start; flex-direction: column; padding: 20px; }
+      .contact-grid { gap: 28px; }
+      .contact-panel::after { top: -155px; right: -155px; }
+    }
+    @media (max-width: 390px) {
+      .container { width: calc(100% - 30px); }
+      .brand-name { max-width: 130px; }
+      .nav-links a { font-size: .66rem; }
+      .hero-meta { gap: 8px 12px; font-size: .8rem; }
+      .button { min-height: 44px; padding-inline: 15px; font-size: .8rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-wrap { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip">Langsung ke konten</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Muthyara Rahma, beranda">
+        <span class="brand-mark" aria-hidden="true">mr</span>
+        <span class="brand-name">Muthyara Rahma</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#about" data-copy="navAbout">Tentang</a>
+        <a href="#skills" data-copy="navSkills">Keahlian</a>
+        <a href="#projects" data-copy="navProjects">Proyek</a>
+        <a href="#certificate" data-copy="navCertificate">Sertifikat</a>
+        <a href="#contact" data-copy="navContact">Kontak</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-button" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Aktifkan tema gelap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-copy="heroEyebrow">Halo, saya</p>
+          <h1><span class="hero-name">Muthyara<br>Rahma</span></h1>
+          <span class="typing-line"><span id="typedText">Mahasiswa Bisnis Digital</span><span class="typing-cursor" aria-hidden="true">|</span></span>
+          <p class="hero-intro" data-copy="heroIntro">Saya araa — mahasiswa yang tertarik pada pemasaran digital dan senang mengubah ide menjadi sesuatu yang bisa dicoba.</p>
+          <div class="hero-meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-copy="location">ISI DI SINI · kota, provinsi</span></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8V20M2 20h20M8 8h8M8 12h8M8 16h4"/></svg><span data-copy="campus">Universitas Kuningan · Bisnis Digital</span></span>
+          </div>
+          <div class="button-row">
+            <a class="button" href="#contact"><span data-copy="contactCta">Mari terhubung</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a class="button secondary" href="assets/cv.pdf" download title="Tambahkan CV dalam format PDF di assets/cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-copy="downloadCv">Unduh CV</span></a>
+          </div>
+        </div>
+        <div class="portrait-wrap reveal">
+          <div class="portrait-halo" aria-hidden="true"></div>
+          <div class="portrait-frame" id="portraitFrame">
+            <img src="assets/foto-profil.jpg" alt="Foto Muthyara Rahma" fetchpriority="high">
+            <span class="portrait-fallback" aria-hidden="true">MR</span>
+          </div>
+          <div class="portrait-note"><strong data-copy="studentStatus">Mahasiswa · Angkatan 2025</strong><span data-copy="university">Universitas Kuningan</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang dan pendidikan -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-side reveal">
+          <p class="eyebrow" data-copy="aboutEyebrow">Tentang saya</p>
+          <h2 data-copy="aboutTitle">Belajar, mencoba, lalu bertumbuh.</h2>
+          <p class="large-note" data-copy="aboutQuote">“Proses belajar yang konsisten dapat menghasilkan karya yang berdampak.”</p>
+        </div>
+        <div class="about-copy reveal">
+          <p data-copy="aboutP1">Saya adalah Muthyara Rahma, mahasiswa Program Studi Bisnis Digital di Universitas Kuningan. Saya memiliki ketertarikan pada pemasaran digital, terutama dalam menjual barang furnitur secara online.</p>
+          <p data-copy="aboutP2">Saat ini saya terus mengasah kemampuan melalui perkuliahan, proyek, dan pengalaman kolaborasi. Saya percaya proses belajar yang konsisten dapat menghasilkan karya yang berdampak.</p>
+          <div class="education-card">
+            <span class="education-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.2V16c3.1 2.7 6.9 2.7 10 0v-4.8M21 9v6"/></svg></span>
+            <p><strong data-copy="educationName">Universitas Kuningan</strong><span data-copy="educationDetail">Bisnis Digital · 2025–2027 · IPK 4,0</span><br><span class="muted" data-copy="educationNote">Organisasi akademik</span><br><span class="muted" data-copy="previousEducation">Pendidikan sebelumnya: SDN 2 Cilowa · Pondok Pesantren RTSH · SMK Pertiwi Kuningan</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="skills-head">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-copy="skillsEyebrow">Yang saya gunakan</p>
+            <h2 data-copy="skillsTitle">Keahlian & minat</h2>
+            <p data-copy="skillsIntro">Hal-hal yang sudah saya temui dalam perkuliahan dan proyek. Tingkat kemahiran belum dirinci.</p>
+          </div>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><h3 data-copy="skillArduino">Arduino Uno</h3></article>
+          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2-5H5L3 9Zm1 0v10h16V9M8 19v-6h8v6M3 12h3m12 0h3"/></svg></span><h3 data-copy="skillMarketing">Pemasaran digital</h3></article>
+          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0M7 12a5 5 0 0 1 10 0M10 12a2 2 0 0 1 4 0M12 12v8m-3 0h6"/></svg></span><h3 data-copy="skillSensor">Sensor ultrasonik</h3></article>
+          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v7m0 3 6 6m-6-6-6 6m6-6V2M6 18l-2 2m14-2 2 2"/></svg></span><h3 data-copy="skillServo">Motor servo</h3></article>
+          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M20 20v-5h-5"/><path d="M5.5 15a7 7 0 0 0 12 2l2.5-2M18.5 9a7 7 0 0 0-12-2L4 9"/></svg></span><h3 data-copy="skillAssembly">Perakitan & pengujian</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="projects-top">
+          <div class="section-heading reveal">
+            <p class="eyebrow" data-copy="projectsEyebrow">Belajar lewat praktik</p>
+            <h2 data-copy="projectsTitle">Proyek pilihan</h2>
+            <p data-copy="projectsIntro">Satu langkah kecil untuk membuat keseharian lebih praktis.</p>
+          </div>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter proyek">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true" data-copy="filterAll">Semua</button>
+          <button class="filter-button" type="button" data-filter="technology" aria-pressed="false" data-copy="filterTech">Teknologi</button>
+        </div>
+        <article class="project-card reveal" data-category="technology">
+          <div class="project-art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M25 35h50l-5 50H30l-5-50Z"/><path d="M21 28h58v8H21zM42 20a8 8 0 0 1 16 0M50 20v8M40 48v21m20-21v21"/></svg>
+          </div>
+          <div class="project-content">
+            <span class="project-tag" data-copy="projectTag">Proyek teknologi</span>
+            <h3 data-copy="projectTitle">Prototype Tong Sampah Otomatis Berbasis Arduino Uno</h3>
+            <p data-copy="projectDescription">Prototype ini dirancang untuk mempermudah proses membuang sampah tanpa membuka tutup secara manual. Arduino Uno mengolah data dari sensor ultrasonik; ketika objek terdeteksi, motor servo membuka tutup, lalu menutupnya kembali saat objek tidak terdeteksi.</p>
+            <div class="project-details">
+              <div class="project-detail"><strong data-copy="roleLabel">Peran saya</strong><p data-copy="projectRole">Membantu perakitan komponen elektronik dan terlibat dalam pengujian sistem buka-tutup otomatis.</p></div>
+              <div class="project-detail"><strong data-copy="toolsLabel">Teknologi & tools</strong><div class="tech-list"><span>Arduino Uno</span><span data-copy="ultrasonic">Sensor ultrasonik</span><span data-copy="servo">Motor servo</span></div></div>
+              <div class="project-detail"><strong data-copy="impactLabel">Dampak / hasil (perlu dicek)</strong><p data-copy="projectImpact">Menghasilkan rancangan strategi pemasaran digital untuk UMKM.</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sertifikat -->
+    <section class="section" id="certificate">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-copy="certificateEyebrow">Perjalanan belajar</p>
+          <h2 data-copy="certificateTitle">Sertifikat</h2>
+        </div>
+        <article class="certificate-card reveal">
+          <div class="certificate-info">
+            <span class="certificate-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l5 5v13H7z"/><path d="M15 3v6h5M10 14h7m-7 4h7M4 7v14"/></svg></span>
+            <div><h3>Seminar Nasional, FKIP #4 Edition</h3><p data-copy="certificateDate">2026 · Sertifikat seminar</p></div>
+          </div>
+          <a class="text-link" href="https://drive.google.com/file/d/1BBOKgLZqS7h4EPyO_ZKt-QhNDPeEXf0n/view?usp=drivesdk" target="_blank" rel="noopener noreferrer"><span data-copy="viewCertificate">Lihat sertifikat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m-11 5L20 4"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-grid">
+            <div class="contact-copy">
+              <p class="eyebrow" data-copy="contactEyebrow">Mari berbincang</p>
+              <h2 data-copy="contactTitle">Punya ide untuk dibagikan?</h2>
+              <p data-copy="contactText">Saya terbuka untuk terhubung, bertukar ide, dan belajar bersama.</p>
+              <div class="social-links">
+                <a href="https://github.com/muthyaracode" target="_blank" rel="noopener noreferrer" aria-label="GitHub Muthyara Rahma"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.29 3.21 1.63.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.51 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.28-2.6 5.23-5.08 5.5.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</a>
+                <a href="https://www.instagram.com/accounts/onetap/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Muthyara Rahma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram</a>
+                <a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Buka WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.2 8.3c.4-.7.7-.7 1-.7h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.7-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1-.8 1.3-.5.4-1.1.5-1.8.4-1.1-.2-2.4-.9-3.7-2.1-1.1-1-1.9-2.3-2.1-3.3-.2-.8.1-1.6.4-2.1Z"/></svg>WhatsApp</a>
+              </div>
+            </div>
+            <form class="contact-form" id="contactForm" action="mailto:20252010032@uniku.ac.id" method="post" enctype="text/plain">
+              <div class="form-row">
+                <label><span data-copy="nameLabel">Nama</span><input name="name" autocomplete="name" required data-placeholder-id="Nama Anda" data-placeholder-en="Your name" placeholder="Nama Anda"></label>
+                <label><span data-copy="emailLabel">Email</span><input type="email" name="email" autocomplete="email" required data-placeholder-id="nama@email.com" data-placeholder-en="name@email.com" placeholder="nama@email.com"></label>
+              </div>
+              <label><span data-copy="messageLabel">Pesan</span><textarea name="message" required data-placeholder-id="Ceritakan apa yang ingin Anda diskusikan..." data-placeholder-en="Tell me what you would like to discuss..." placeholder="Ceritakan apa yang ingin Anda diskusikan..."></textarea></label>
+              <button class="button" type="submit"><span data-copy="sendMessage">Kirim lewat email</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button>
+              <p class="form-note" data-copy="formNote">Form ini membuka aplikasi email Anda untuk mengirim pesan.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Muthyara Rahma · <span data-copy="footerNote">Dibuat dengan rasa ingin tahu.</span></p>
+      <a class="footer-top" href="#home" data-copy="backToTop">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      id: {
+        skip: "Langsung ke konten", navAbout: "Tentang", navSkills: "Keahlian", navProjects: "Proyek", navCertificate: "Sertifikat", navContact: "Kontak",
+        heroEyebrow: "Halo, saya", heroIntro: "Saya araa — mahasiswa yang tertarik pada pemasaran digital dan senang mengubah ide menjadi sesuatu yang bisa dicoba.",
+        location: "ISI DI SINI · kota, provinsi", campus: "Universitas Kuningan · Bisnis Digital", contactCta: "Mari terhubung", downloadCv: "Unduh CV",
+        studentStatus: "Mahasiswa · Angkatan 2025", university: "Universitas Kuningan", aboutEyebrow: "Tentang saya",
+        aboutTitle: "Belajar, mencoba, lalu bertumbuh.", aboutQuote: "“Proses belajar yang konsisten dapat menghasilkan karya yang berdampak.”",
+        aboutP1: "Saya adalah Muthyara Rahma, mahasiswa Program Studi Bisnis Digital di Universitas Kuningan. Saya memiliki ketertarikan pada pemasaran digital, terutama dalam menjual barang furnitur secara online.",
+        aboutP2: "Saat ini saya terus mengasah kemampuan melalui perkuliahan, proyek, dan pengalaman kolaborasi. Saya percaya proses belajar yang konsisten dapat menghasilkan karya yang berdampak.",
+        educationName: "Universitas Kuningan", educationDetail: "Bisnis Digital · 2025–2027 · IPK 4,0", educationNote: "Organisasi akademik",
+        previousEducation: "Pendidikan sebelumnya: SDN 2 Cilowa · Pondok Pesantren RTSH · SMK Pertiwi Kuningan",
+        skillsEyebrow: "Yang saya gunakan", skillsTitle: "Keahlian & minat", skillsIntro: "Hal-hal yang sudah saya temui dalam perkuliahan dan proyek. Tingkat kemahiran belum dirinci.",
+        skillArduino: "Arduino Uno", skillMarketing: "Pemasaran digital", skillSensor: "Sensor ultrasonik", skillServo: "Motor servo", skillAssembly: "Perakitan & pengujian",
+        projectsEyebrow: "Belajar lewat praktik", projectsTitle: "Proyek pilihan", projectsIntro: "Satu langkah kecil untuk membuat keseharian lebih praktis.",
+        filterAll: "Semua", filterTech: "Teknologi", projectTag: "Proyek teknologi", projectTitle: "Prototype Tong Sampah Otomatis Berbasis Arduino Uno",
+        projectDescription: "Prototype ini dirancang untuk mempermudah proses membuang sampah tanpa membuka tutup secara manual. Arduino Uno mengolah data dari sensor ultrasonik; ketika objek terdeteksi, motor servo membuka tutup, lalu menutupnya kembali saat objek tidak terdeteksi.",
+        roleLabel: "Peran saya", projectRole: "Membantu perakitan komponen elektronik dan terlibat dalam pengujian sistem buka-tutup otomatis.",
+        toolsLabel: "Teknologi & tools", ultrasonic: "Sensor ultrasonik", servo: "Motor servo", impactLabel: "Dampak / hasil",
+        projectImpact: "Menghasilkan rancangan strategi pemasaran digital untuk UMKM.", certificateEyebrow: "Perjalanan belajar",
+        certificateTitle: "Sertifikat", certificateDate: "2026 · Sertifikat seminar", viewCertificate: "Lihat sertifikat",
+        contactEyebrow: "Mari berbincang", contactTitle: "Punya ide untuk dibagikan?",
+        contactText: "Saya terbuka untuk terhubung, bertukar ide, dan belajar bersama.", nameLabel: "Nama", emailLabel: "Email",
+        messageLabel: "Pesan", sendMessage: "Kirim lewat email", formNote: "Form ini membuka aplikasi email Anda untuk mengirim pesan.",
+        footerNote: "Dibuat dengan rasa ingin tahu.", backToTop: "Kembali ke atas ↑",
+        phrases: ["Mahasiswa Bisnis Digital", "Tertarik pada pemasaran digital", "Belajar lewat proyek nyata"],
+        switchLanguage: "Switch to English", switchLabel: "EN", switchTheme: "Aktifkan tema gelap", switchThemeLight: "Aktifkan tema terang"
+      },
+      en: {
+        skip: "Skip to content", navAbout: "About", navSkills: "Skills", navProjects: "Projects", navCertificate: "Certificate", navContact: "Contact",
+        heroEyebrow: "Hello, I'm", heroIntro: "I'm araa — a student interested in digital marketing who enjoys turning ideas into things we can try.",
+        location: "ADD LOCATION · city, province", campus: "Kuningan University · Digital Business", contactCta: "Let's connect", downloadCv: "Download CV",
+        studentStatus: "Student · Class of 2025", university: "Kuningan University", aboutEyebrow: "About me",
+        aboutTitle: "Learn, experiment, and grow.", aboutQuote: "“Consistent learning can lead to work that makes a difference.”",
+        aboutP1: "I'm Muthyara Rahma, a Digital Business student at Universitas Kuningan. I'm interested in digital marketing, especially selling furniture online.",
+        aboutP2: "I keep developing my skills through coursework, projects, and collaboration. I believe consistent learning can lead to work that makes a difference.",
+        educationName: "Kuningan University", educationDetail: "Digital Business · 2025–2027 · GPA 4.0", educationNote: "Academic organization",
+        previousEducation: "Previous education: SDN 2 Cilowa · Pondok Pesantren RTSH · SMK Pertiwi Kuningan",
+        skillsEyebrow: "What I work with", skillsTitle: "Skills & interests", skillsIntro: "Things I've encountered through coursework and projects. Proficiency levels have not been specified.",
+        skillArduino: "Arduino Uno", skillMarketing: "Digital marketing", skillSensor: "Ultrasonic sensor", skillServo: "Servo motor", skillAssembly: "Assembly & testing",
+        projectsEyebrow: "Learning by doing", projectsTitle: "Selected project", projectsIntro: "A small step towards making everyday routines more practical.",
+        filterAll: "All", filterTech: "Technology", projectTag: "Technology project", projectTitle: "Arduino Uno Automatic Trash Bin Prototype",
+        projectDescription: "This prototype is designed to make waste disposal easier without manually opening the lid. An Arduino Uno processes ultrasonic sensor data; when an object is detected, a servo opens the lid, then closes it once the object is no longer detected.",
+        roleLabel: "My role", projectRole: "Helped assemble electronic components and took part in testing the automatic opening and closing system.",
+        toolsLabel: "Technology & tools", ultrasonic: "Ultrasonic sensor", servo: "Servo motor", impactLabel: "Impact / outcome (please verify)",
+        projectImpact: "Produced a digital marketing strategy plan for an MSME.", certificateEyebrow: "Learning journey",
+        certificateTitle: "Certificate", certificateDate: "2026 · Seminar certificate", viewCertificate: "View certificate",
+        contactEyebrow: "Let's talk", contactTitle: "Have an idea to share?",
+        contactText: "I'm open to connecting, exchanging ideas, and learning together.", nameLabel: "Name", emailLabel: "Email",
+        messageLabel: "Message", sendMessage: "Send by email", formNote: "This form opens your email app so you can send your message.",
+        footerNote: "Made with curiosity.", backToTop: "Back to top ↑",
+        phrases: ["Digital Business student", "Interested in digital marketing", "Learning through real projects"],
+        switchLanguage: "Ganti ke Bahasa Indonesia", switchLabel: "ID", switchTheme: "Enable dark theme", switchThemeLight: "Enable light theme"
+      }
+    };
+
+    const languageToggle = document.getElementById("languageToggle");
+    const themeToggle = document.getElementById("themeToggle");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let language = "id";
+    let phraseIndex = 0;
+    let typingTimer;
+
+    function renderLanguage() {
+      const copy = translations[language];
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-copy]").forEach((element) => {
+        const key = element.dataset.copy;
+        if (copy[key]) element.textContent = copy[key];
+      });
+      document.querySelectorAll("[data-placeholder-id]").forEach((element) => {
+        element.placeholder = language === "id" ? element.dataset.placeholderId : element.dataset.placeholderEn;
+      });
+      languageToggle.textContent = copy.switchLabel;
+      languageToggle.setAttribute("aria-label", copy.switchLanguage);
+      themeToggle.setAttribute("aria-label", document.documentElement.dataset.theme === "dark" ? copy.switchThemeLight : copy.switchTheme);
+      phraseIndex = 0;
+      clearTimeout(typingTimer);
+      typePhrase();
+    }
+
+    function typePhrase() {
+      const target = document.getElementById("typedText");
+      const phrases = translations[language].phrases;
+      if (prefersReducedMotion) {
+        target.textContent = phrases[0];
+        return;
+      }
+      const phrase = phrases[phraseIndex % phrases.length];
+      let character = 0;
+      target.textContent = "";
+      function typeNext() {
+        target.textContent = phrase.slice(0, character++);
+        if (character <= phrase.length) {
+          typingTimer = setTimeout(typeNext, 52);
+        } else {
+          typingTimer = setTimeout(() => {
+            phraseIndex += 1;
+            typePhrase();
+          }, 2300);
+        }
+      }
+      typeNext();
+    }
+
+    languageToggle.addEventListener("click", () => {
+      language = language === "id" ? "en" : "id";
+      renderLanguage();
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "light" : "dark";
+      themeToggle.setAttribute("aria-label", isDark ? translations[language].switchTheme : translations[language].switchThemeLight);
+    });
+
+    const portraitImage = document.querySelector("#portraitFrame img");
+    const showPortraitFallback = () => document.getElementById("portraitFrame").classList.add("image-failed");
+    portraitImage.addEventListener("error", showPortraitFallback);
+    if (portraitImage.complete && portraitImage.naturalWidth === 0) showPortraitFallback();
+
+    document.querySelectorAll(".filter-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-button").forEach((item) => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        document.querySelectorAll(".project-card").forEach((card) => {
+          card.hidden = button.dataset.filter !== "all" && card.dataset.category !== button.dataset.filter;
+        });
+      });
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const values = new FormData(form);
+      const subject = encodeURIComponent(`Portfolio contact from ${values.get("name")}`);
+      const body = encodeURIComponent(`${values.get("message")}\n\n${values.get("name")}\n${values.get("email")}`);
+      window.location.href = `mailto:20252010032@uniku.ac.id?subject=${subject}&body=${body}`;
+    });
+
+    const revealObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 })
+      : null;
+    document.querySelectorAll(".reveal").forEach((element) => {
+      if (revealObserver && !prefersReducedMotion) revealObserver.observe(element);
+      else element.classList.add("is-visible");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderLanguage();
+  </script>
+</body>
+</html>
