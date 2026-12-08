@@ -254,14 +254,14 @@
     /* Keahlian */
     .skills-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; }
     .skills-head .section-heading { margin-bottom: 37px; }
-    .skill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 13px; }
-    .skill-card { min-height: 145px; padding: 20px 17px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
-    .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .skill-icon { display: grid; width: 40px; aspect-ratio: 1; margin-bottom: 17px; place-items: center; border-radius: 13px; background: var(--pink); color: var(--accent-dark); }
-    .skill-card:nth-child(2n) .skill-icon { background: var(--blue); }
-    .skill-card:nth-child(3n) .skill-icon { background: var(--sage); }
-    .skill-icon svg { width: 20px; height: 20px; }
-    .skill-card h3 { margin: 0; font-size: .91rem; }
+    .skills-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .skills-group { padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+    .skills-group h3 { margin-bottom: 8px; }
+    .skills-group p, .skills-group li { color: var(--muted); font-size: .9rem; }
+    .skills-group p { margin-bottom: 12px; }
+    .skills-group ul { margin: 0; padding-left: 21px; }
+    .skills-group li + li { margin-top: 6px; }
+    .skills-summary { max-width: 760px; margin: 22px 0 0; }
 
     /* Proyek */
     .projects-section { background: var(--surface); }
@@ -270,12 +270,9 @@
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 38px; }
     .filter-button { padding: 8px 15px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; font-size: .82rem; }
     .filter-button[aria-pressed="true"] { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
-    .project-card { display: grid; overflow: hidden; grid-template-columns: .82fr 1.18fr; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
-    .project-art { position: relative; display: grid; min-height: 360px; overflow: hidden; place-items: center; background: linear-gradient(145deg, var(--blue), var(--sage)); }
-    .project-art::before, .project-art::after { position: absolute; width: 190px; aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--accent-dark) 23%, transparent); border-radius: 50%; content: ""; }
-    .project-art::before { transform: translate(-18px, 7px); }
-    .project-art::after { width: 145px; transform: translate(17px, -10px); }
-    .project-art svg { position: relative; z-index: 1; width: 87px; height: 87px; color: var(--accent-dark); }
+    .project-card { display: grid; overflow: hidden; grid-template-columns: 1fr; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); }
+    .project-art { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(145deg, var(--blue), var(--sage)); }
+    .project-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
     .project-content { padding: clamp(25px, 5vw, 48px); }
     .project-tag { display: inline-block; margin-bottom: 16px; padding: 5px 10px; border-radius: 99px; background: var(--pink); color: var(--accent-dark); font-size: .72rem; font-weight: 700; }
     .project-content h3 { max-width: 520px; font: 500 clamp(1.45rem, 2.5vw, 2rem)/1.25 var(--font-display); }
@@ -284,6 +281,8 @@
     .project-detail { padding-top: 13px; border-top: 1px solid var(--line); }
     .project-detail strong { display: block; margin-bottom: 4px; font-size: .78rem; }
     .project-detail p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .project-detail ul { margin: 8px 0 0; padding-left: 19px; color: var(--muted); font-size: .84rem; }
+    .project-detail li + li { margin-top: 6px; }
     .tech-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
     .tech-list span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .72rem; }
 
@@ -327,7 +326,6 @@
       .nav-links { gap: 14px; }
       .nav-links a { font-size: .78rem; }
       .hero-grid { gap: 25px; }
-      .skill-grid { grid-template-columns: repeat(3, 1fr); }
       .about-grid { gap: 40px; }
     }
     @media (max-width: 680px) {
@@ -350,13 +348,9 @@
       .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
       .about-side .large-note { max-width: 430px; font-size: 1.45rem; }
       .skills-head, .projects-top { display: block; }
-      .skill-grid { grid-template-columns: repeat(2, 1fr); }
-      .skill-card { min-height: 125px; padding: 16px; }
+      .skills-groups { grid-template-columns: 1fr; }
+      .skills-group { padding: 21px; }
       .project-card { grid-template-columns: 1fr; }
-      .project-art { min-height: 230px; }
-      .project-art::before { width: 155px; }
-      .project-art::after { width: 115px; }
-      .project-art svg { width: 68px; height: 68px; }
       .project-content { padding: 25px 22px; }
       .certificate-card { align-items: flex-start; flex-direction: column; padding: 20px; }
       .contact-grid { gap: 28px; }
@@ -454,18 +448,37 @@
       <div class="container">
         <div class="skills-head">
           <div class="section-heading reveal">
-            <p class="eyebrow" data-copy="skillsEyebrow">Yang saya gunakan</p>
+            <p class="eyebrow" data-copy="skillsEyebrow">Pengembangan diri</p>
             <h2 data-copy="skillsTitle">Keahlian & minat</h2>
-            <p data-copy="skillsIntro">Hal-hal yang sudah saya temui dalam perkuliahan dan proyek. Tingkat kemahiran belum dirinci.</p>
+            <p data-copy="skillsIntro">Keahlian yang sedang saya kembangkan. Berikut beberapa bidang yang relevan dengan pembelajaran dan kegiatan saya.</p>
           </div>
         </div>
-        <div class="skill-grid">
-          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span><h3 data-copy="skillArduino">Arduino Uno</h3></article>
-          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2-5H5L3 9Zm1 0v10h16V9M8 19v-6h8v6M3 12h3m12 0h3"/></svg></span><h3 data-copy="skillMarketing">Pemasaran digital</h3></article>
-          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0M7 12a5 5 0 0 1 10 0M10 12a2 2 0 0 1 4 0M12 12v8m-3 0h6"/></svg></span><h3 data-copy="skillSensor">Sensor ultrasonik</h3></article>
-          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v7m0 3 6 6m-6-6-6 6m6-6V2M6 18l-2 2m14-2 2 2"/></svg></span><h3 data-copy="skillServo">Motor servo</h3></article>
-          <article class="skill-card reveal"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M20 20v-5h-5"/><path d="M5.5 15a7 7 0 0 0 12 2l2.5-2M18.5 9a7 7 0 0 0-12-2L4 9"/></svg></span><h3 data-copy="skillAssembly">Perakitan & pengujian</h3></article>
+        <div class="skills-groups">
+          <article class="skills-group reveal">
+            <h3 data-copy="skillsLabel">Skills</h3>
+            <p data-copy="skillsDefinition">Kemampuan yang sedang saya pelajari dan kembangkan.</p>
+            <ul>
+              <li data-copy="skillPlanning">Perencanaan Bisnis</li>
+              <li data-copy="skillDigitalMarketing">Dasar Pemasaran Digital</li>
+              <li data-copy="skillCreativity">Kreativitas dan Pengembangan Ide</li>
+              <li data-copy="skillDatabase">Dasar Pengelolaan Database</li>
+              <li data-copy="skillWebsite">Dasar Pengembangan Website</li>
+            </ul>
+          </article>
+          <article class="skills-group reveal">
+            <h3 data-copy="interestsLabel">Interests</h3>
+            <p data-copy="interestsDefinition">Bidang yang saya sukai dan ingin dalami.</p>
+            <ul>
+              <li data-copy="interestEntrepreneurship">Entrepreneurship (Kewirausahaan)</li>
+              <li data-copy="interestBusinessDevelopment">Digital Business Development</li>
+              <li data-copy="interestBranding">Branding dan Pengembangan Brand</li>
+              <li data-copy="interestFashion">Fashion Business</li>
+              <li data-copy="interestDigitalMarketing">Digital Marketing</li>
+              <li data-copy="interestStrategy">Business Strategy</li>
+            </ul>
+          </article>
         </div>
+        <p class="muted skills-summary" data-copy="skillsSummary">Bidang yang saya pelajari dan minati seputar dunia bisnis, teknologi digital, serta kreativitas. Saya tertarik mengeksplorasi ide bisnis, mengembangkan brand, memahami strategi pemasaran, dan memanfaatkan teknologi untuk menciptakan peluang baru.</p>
       </div>
     </section>
 
@@ -484,17 +497,58 @@
           <button class="filter-button" type="button" data-filter="technology" aria-pressed="false" data-copy="filterTech">Teknologi</button>
         </div>
         <article class="project-card reveal" data-category="technology">
-          <div class="project-art" aria-hidden="true">
-            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M25 35h50l-5 50H30l-5-50Z"/><path d="M21 28h58v8H21zM42 20a8 8 0 0 1 16 0M50 20v8M40 48v21m20-21v21"/></svg>
+          <div class="project-art">
+            <img src="assets/prototype-tong-sampah.png" alt="Prototype tong sampah otomatis dengan sensor ultrasonik, motor, dan Arduino Uno">
           </div>
           <div class="project-content">
             <span class="project-tag" data-copy="projectTag">Proyek teknologi</span>
             <h3 data-copy="projectTitle">Prototype Tong Sampah Otomatis Berbasis Arduino Uno</h3>
             <p data-copy="projectDescription">Prototype ini dirancang untuk mempermudah proses membuang sampah tanpa membuka tutup secara manual. Arduino Uno mengolah data dari sensor ultrasonik; ketika objek terdeteksi, motor servo membuka tutup, lalu menutupnya kembali saat objek tidak terdeteksi.</p>
             <div class="project-details">
-              <div class="project-detail"><strong data-copy="roleLabel">Peran saya</strong><p data-copy="projectRole">Membantu perakitan komponen elektronik dan terlibat dalam pengujian sistem buka-tutup otomatis.</p></div>
-              <div class="project-detail"><strong data-copy="toolsLabel">Teknologi & tools</strong><div class="tech-list"><span>Arduino Uno</span><span data-copy="ultrasonic">Sensor ultrasonik</span><span data-copy="servo">Motor servo</span></div></div>
-              <div class="project-detail"><strong data-copy="impactLabel">Dampak / hasil (perlu dicek)</strong><p data-copy="projectImpact">Menghasilkan rancangan strategi pemasaran digital untuk UMKM.</p></div>
+              <div class="project-detail">
+                <strong data-copy="technologyUsed">Teknologi yang digunakan</strong>
+                <ul>
+                  <li data-copy="technologyArduino">Arduino Uno – Mikrokontroler sebagai pusat pengendali sistem.</li>
+                  <li data-copy="technologySensor">Sensor Ultrasonik HC-SR04 – Mendeteksi keberadaan objek atau tangan di dekat tong sampah.</li>
+                  <li data-copy="technologyServo">Motor Servo – Menggerakkan tutup tong sampah agar terbuka dan tertutup otomatis.</li>
+                  <li data-copy="technologyAutomation">Teknologi Otomatisasi – Membuat tong sampah bekerja tanpa harus disentuh secara langsung.</li>
+                  <li data-copy="technologyIde">Pemrograman Arduino IDE – Mengatur instruksi agar sensor dan motor servo bekerja sesuai perintah.</li>
+                </ul>
+              </div>
+              <div class="project-detail">
+                <strong data-copy="toolsLabel">Tools dan alat yang digunakan</strong>
+                <ul>
+                  <li data-copy="toolArduino">Arduino Uno — Mengendalikan sistem.</li>
+                  <li data-copy="toolSensor">Sensor HC-SR04 — Mendeteksi jarak objek.</li>
+                  <li data-copy="toolServo">Motor Servo SG90 — Menggerakkan tutup.</li>
+                  <li data-copy="toolJumper">Kabel Jumper — Menghubungkan komponen.</li>
+                  <li data-copy="toolBreadboard">Breadboard — Tempat merangkai rangkaian.</li>
+                  <li data-copy="toolComputer">Laptop/PC — Membuat dan mengunggah program.</li>
+                  <li data-copy="toolIde">Arduino IDE — Menulis kode program.</li>
+                  <li data-copy="toolUsb">Kabel USB — Menghubungkan Arduino ke laptop.</li>
+                  <li data-copy="toolCutter">Gunting/Cutter — Membentuk bahan prototype.</li>
+                  <li data-copy="toolBody">Kardus atau wadah plastik — Bahan badan tong sampah.</li>
+                </ul>
+              </div>
+              <div class="project-detail">
+                <strong data-copy="prototypeResults">Hasil prototype</strong>
+                <ul>
+                  <li data-copy="resultOne">Menghasilkan tong sampah otomatis yang dapat membuka dan menutup tutupnya menggunakan sensor ultrasonik.</li>
+                  <li data-copy="resultTwo">Sensor mampu mendeteksi tangan atau objek dalam jarak tertentu.</li>
+                  <li data-copy="resultThree">Motor servo dapat menggerakkan tutup tong sampah secara otomatis.</li>
+                  <li data-copy="resultFour">Prototype menjadi contoh penerapan teknologi otomatisasi dalam kehidupan sehari-hari.</li>
+                </ul>
+              </div>
+              <div class="project-detail">
+                <strong data-copy="impactLabel">Dampak</strong>
+                <ul>
+                  <li data-copy="impactOne">Menjaga kebersihan: Mengurangi kebutuhan menyentuh tutup tong sampah secara langsung.</li>
+                  <li data-copy="impactTwo">Menjaga kebersihan tangan: Membantu mengurangi kontak langsung dengan permukaan tutup tempat sampah.</li>
+                  <li data-copy="impactThree">Meningkatkan efisiensi: Memudahkan pengguna saat membuang sampah.</li>
+                  <li data-copy="impactFour">Mendorong inovasi: Memperkenalkan penerapan teknologi Arduino dalam kehidupan sehari-hari.</li>
+                  <li data-copy="impactFive">Meningkatkan kesadaran teknologi: Menjadi sarana pembelajaran tentang sensor, mikrokontroler, dan sistem otomatisasi.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </article>
@@ -560,21 +614,57 @@
       id: {
         skip: "Langsung ke konten", navAbout: "Tentang", navSkills: "Keahlian", navProjects: "Proyek", navCertificate: "Sertifikat", navContact: "Kontak",
         heroEyebrow: "Halo, saya", heroIntro: "Saya araa — mahasiswa yang tertarik pada pemasaran digital dan senang mengubah ide menjadi sesuatu yang bisa dicoba.",
-        location: "ISI DI SINI · kota, provinsi", campus: "Universitas Kuningan · Bisnis Digital", contactCta: "Mari terhubung", downloadCv: "Unduh CV",
+        location: "Kuningan, Jawa Barat", campus: "Universitas Kuningan · Bisnis Digital", contactCta: "Mari terhubung", downloadCv: "Unduh CV",
         studentStatus: "Mahasiswa · Angkatan 2025", university: "Universitas Kuningan", aboutEyebrow: "Tentang saya",
         aboutTitle: "Belajar, mencoba, lalu bertumbuh.", aboutQuote: "“Proses belajar yang konsisten dapat menghasilkan karya yang berdampak.”",
         aboutP1: "Saya adalah Muthyara Rahma, mahasiswa Program Studi Bisnis Digital di Universitas Kuningan. Saya memiliki ketertarikan pada pemasaran digital, terutama dalam menjual barang furnitur secara online.",
         aboutP2: "Saat ini saya terus mengasah kemampuan melalui perkuliahan, proyek, dan pengalaman kolaborasi. Saya percaya proses belajar yang konsisten dapat menghasilkan karya yang berdampak.",
-        educationName: "Universitas Kuningan", educationDetail: "Bisnis Digital · 2025–2027 · IPK 4,0", educationNote: "Organisasi akademik",
-        previousEducation: "Pendidikan sebelumnya: SDN 2 Cilowa · Pondok Pesantren RTSH · SMK Pertiwi Kuningan",
-        skillsEyebrow: "Yang saya gunakan", skillsTitle: "Keahlian & minat", skillsIntro: "Hal-hal yang sudah saya temui dalam perkuliahan dan proyek. Tingkat kemahiran belum dirinci.",
-        skillArduino: "Arduino Uno", skillMarketing: "Pemasaran digital", skillSensor: "Sensor ultrasonik", skillServo: "Motor servo", skillAssembly: "Perakitan & pengujian",
+        educationName: "Universitas Kuningan", educationDetail: "Bisnis Digital · 2025–2027 · IPK 3,90", educationNote: "Organisasi akademik",
+        previousEducation: "Pendidikan sebelumnya: SMK Pertiwi Kuningan",
+        skillsEyebrow: "Pengembangan diri", skillsTitle: "Keahlian & minat",
+        skillsIntro: "Keahlian yang sedang saya kembangkan. Berikut beberapa bidang yang relevan dengan pembelajaran dan kegiatan saya.",
+        skillsLabel: "Skills", skillsDefinition: "Kemampuan yang sedang saya pelajari dan kembangkan.",
+        skillPlanning: "Perencanaan Bisnis", skillDigitalMarketing: "Dasar Pemasaran Digital",
+        skillCreativity: "Kreativitas dan Pengembangan Ide", skillDatabase: "Dasar Pengelolaan Database",
+        skillWebsite: "Dasar Pengembangan Website", interestsLabel: "Interests",
+        interestsDefinition: "Minat yang menggambarkan diri saya: bidang yang saya sukai dan ingin dalami.",
+        interestEntrepreneurship: "Entrepreneurship (Kewirausahaan)",
+        interestBusinessDevelopment: "Digital Business Development",
+        interestBranding: "Branding dan Pengembangan Brand", interestFashion: "Fashion Business",
+        interestDigitalMarketing: "Digital Marketing", interestStrategy: "Business Strategy",
+        skillsSummary: "Bidang yang saya pelajari dan minati seputar dunia bisnis, teknologi digital, serta kreativitas. Saya tertarik mengeksplorasi ide bisnis, mengembangkan brand, memahami strategi pemasaran, dan memanfaatkan teknologi untuk menciptakan peluang baru.",
         projectsEyebrow: "Belajar lewat praktik", projectsTitle: "Proyek pilihan", projectsIntro: "Satu langkah kecil untuk membuat keseharian lebih praktis.",
         filterAll: "Semua", filterTech: "Teknologi", projectTag: "Proyek teknologi", projectTitle: "Prototype Tong Sampah Otomatis Berbasis Arduino Uno",
         projectDescription: "Prototype ini dirancang untuk mempermudah proses membuang sampah tanpa membuka tutup secara manual. Arduino Uno mengolah data dari sensor ultrasonik; ketika objek terdeteksi, motor servo membuka tutup, lalu menutupnya kembali saat objek tidak terdeteksi.",
-        roleLabel: "Peran saya", projectRole: "Membantu perakitan komponen elektronik dan terlibat dalam pengujian sistem buka-tutup otomatis.",
-        toolsLabel: "Teknologi & tools", ultrasonic: "Sensor ultrasonik", servo: "Motor servo", impactLabel: "Dampak / hasil",
-        projectImpact: "Menghasilkan rancangan strategi pemasaran digital untuk UMKM.", certificateEyebrow: "Perjalanan belajar",
+        technologyUsed: "Teknologi yang digunakan",
+        technologyArduino: "Arduino Uno – Mikrokontroler sebagai pusat pengendali sistem.",
+        technologySensor: "Sensor Ultrasonik HC-SR04 – Mendeteksi keberadaan objek atau tangan di dekat tong sampah.",
+        technologyServo: "Motor Servo – Menggerakkan tutup tong sampah agar terbuka dan tertutup otomatis.",
+        technologyAutomation: "Teknologi Otomatisasi – Membuat tong sampah bekerja tanpa harus disentuh secara langsung.",
+        technologyIde: "Pemrograman Arduino IDE – Mengatur instruksi agar sensor dan motor servo bekerja sesuai perintah.",
+        toolsLabel: "Tools dan alat yang digunakan",
+        toolArduino: "Arduino Uno — Mengendalikan sistem.",
+        toolSensor: "Sensor HC-SR04 — Mendeteksi jarak objek.",
+        toolServo: "Motor Servo SG90 — Menggerakkan tutup.",
+        toolJumper: "Kabel Jumper — Menghubungkan komponen.",
+        toolBreadboard: "Breadboard — Tempat merangkai rangkaian.",
+        toolComputer: "Laptop/PC — Membuat dan mengunggah program.",
+        toolIde: "Arduino IDE — Menulis kode program.",
+        toolUsb: "Kabel USB — Menghubungkan Arduino ke laptop.",
+        toolCutter: "Gunting/Cutter — Membentuk bahan prototype.",
+        toolBody: "Kardus atau wadah plastik — Bahan badan tong sampah.",
+        prototypeResults: "Hasil prototype",
+        resultOne: "Menghasilkan tong sampah otomatis yang dapat membuka dan menutup tutupnya menggunakan sensor ultrasonik.",
+        resultTwo: "Sensor mampu mendeteksi tangan atau objek dalam jarak tertentu.",
+        resultThree: "Motor servo dapat menggerakkan tutup tong sampah secara otomatis.",
+        resultFour: "Prototype menjadi contoh penerapan teknologi otomatisasi dalam kehidupan sehari-hari.",
+        impactLabel: "Dampak",
+        impactOne: "Menjaga kebersihan: Mengurangi kebutuhan menyentuh tutup tong sampah secara langsung.",
+        impactTwo: "Menjaga kebersihan tangan: Membantu mengurangi kontak langsung dengan permukaan tutup tempat sampah.",
+        impactThree: "Meningkatkan efisiensi: Memudahkan pengguna saat membuang sampah.",
+        impactFour: "Mendorong inovasi: Memperkenalkan penerapan teknologi Arduino dalam kehidupan sehari-hari.",
+        impactFive: "Meningkatkan kesadaran teknologi: Menjadi sarana pembelajaran tentang sensor, mikrokontroler, dan sistem otomatisasi.",
+        certificateEyebrow: "Perjalanan belajar",
         certificateTitle: "Sertifikat", certificateDate: "2026 · Sertifikat seminar", viewCertificate: "Lihat sertifikat",
         contactEyebrow: "Mari berbincang", contactTitle: "Punya ide untuk dibagikan?",
         contactText: "Saya terbuka untuk terhubung, bertukar ide, dan belajar bersama.", nameLabel: "Nama", emailLabel: "Email",
@@ -586,21 +676,57 @@
       en: {
         skip: "Skip to content", navAbout: "About", navSkills: "Skills", navProjects: "Projects", navCertificate: "Certificate", navContact: "Contact",
         heroEyebrow: "Hello, I'm", heroIntro: "I'm araa — a student interested in digital marketing who enjoys turning ideas into things we can try.",
-        location: "ADD LOCATION · city, province", campus: "Kuningan University · Digital Business", contactCta: "Let's connect", downloadCv: "Download CV",
+        location: "Kuningan, West Java", campus: "Kuningan University · Digital Business", contactCta: "Let's connect", downloadCv: "Download CV",
         studentStatus: "Student · Class of 2025", university: "Kuningan University", aboutEyebrow: "About me",
         aboutTitle: "Learn, experiment, and grow.", aboutQuote: "“Consistent learning can lead to work that makes a difference.”",
         aboutP1: "I'm Muthyara Rahma, a Digital Business student at Universitas Kuningan. I'm interested in digital marketing, especially selling furniture online.",
         aboutP2: "I keep developing my skills through coursework, projects, and collaboration. I believe consistent learning can lead to work that makes a difference.",
-        educationName: "Kuningan University", educationDetail: "Digital Business · 2025–2027 · GPA 4.0", educationNote: "Academic organization",
-        previousEducation: "Previous education: SDN 2 Cilowa · Pondok Pesantren RTSH · SMK Pertiwi Kuningan",
-        skillsEyebrow: "What I work with", skillsTitle: "Skills & interests", skillsIntro: "Things I've encountered through coursework and projects. Proficiency levels have not been specified.",
-        skillArduino: "Arduino Uno", skillMarketing: "Digital marketing", skillSensor: "Ultrasonic sensor", skillServo: "Servo motor", skillAssembly: "Assembly & testing",
+        educationName: "Kuningan University", educationDetail: "Digital Business · 2025–2027 · GPA 3.90", educationNote: "Academic organization",
+        previousEducation: "Previous education: SMK Pertiwi Kuningan",
+        skillsEyebrow: "Personal development", skillsTitle: "Skills & interests",
+        skillsIntro: "Skills I am currently developing. These areas are relevant to my learning and activities.",
+        skillsLabel: "Skills", skillsDefinition: "Abilities I am currently learning and developing.",
+        skillPlanning: "Business Planning", skillDigitalMarketing: "Digital Marketing Fundamentals",
+        skillCreativity: "Creativity and Idea Development", skillDatabase: "Database Management Fundamentals",
+        skillWebsite: "Website Development Fundamentals", interestsLabel: "Interests",
+        interestsDefinition: "Fields I enjoy and would like to explore further.",
+        interestEntrepreneurship: "Entrepreneurship",
+        interestBusinessDevelopment: "Digital Business Development",
+        interestBranding: "Branding and Brand Development", interestFashion: "Fashion Business",
+        interestDigitalMarketing: "Digital Marketing", interestStrategy: "Business Strategy",
+        skillsSummary: "My learning and interests span business, digital technology, and creativity. I enjoy exploring business ideas, developing brands, understanding marketing strategies, and using technology to create new opportunities.",
         projectsEyebrow: "Learning by doing", projectsTitle: "Selected project", projectsIntro: "A small step towards making everyday routines more practical.",
         filterAll: "All", filterTech: "Technology", projectTag: "Technology project", projectTitle: "Arduino Uno Automatic Trash Bin Prototype",
         projectDescription: "This prototype is designed to make waste disposal easier without manually opening the lid. An Arduino Uno processes ultrasonic sensor data; when an object is detected, a servo opens the lid, then closes it once the object is no longer detected.",
-        roleLabel: "My role", projectRole: "Helped assemble electronic components and took part in testing the automatic opening and closing system.",
-        toolsLabel: "Technology & tools", ultrasonic: "Ultrasonic sensor", servo: "Servo motor", impactLabel: "Impact / outcome (please verify)",
-        projectImpact: "Produced a digital marketing strategy plan for an MSME.", certificateEyebrow: "Learning journey",
+        technologyUsed: "Technology used",
+        technologyArduino: "Arduino Uno – The microcontroller that serves as the system's control center.",
+        technologySensor: "HC-SR04 Ultrasonic Sensor – Detects objects or a hand near the trash bin.",
+        technologyServo: "Servo Motor – Automatically opens and closes the trash bin lid.",
+        technologyAutomation: "Automation Technology – Allows the bin to work without direct contact.",
+        technologyIde: "Arduino IDE Programming – Sets instructions so the sensor and servo motor work as intended.",
+        toolsLabel: "Tools and materials used",
+        toolArduino: "Arduino Uno — Controls the system.",
+        toolSensor: "HC-SR04 Sensor — Detects object distance.",
+        toolServo: "SG90 Servo Motor — Moves the lid.",
+        toolJumper: "Jumper Wires — Connect the components.",
+        toolBreadboard: "Breadboard — Used to assemble the circuit.",
+        toolComputer: "Laptop/PC — Creates and uploads the program.",
+        toolIde: "Arduino IDE — Used to write the program code.",
+        toolUsb: "USB Cable — Connects the Arduino to a laptop.",
+        toolCutter: "Scissors/Cutter — Shapes the prototype material.",
+        toolBody: "Cardboard or plastic container — Material for the bin body.",
+        prototypeResults: "Prototype results",
+        resultOne: "Created an automatic trash bin that opens and closes its lid using an ultrasonic sensor.",
+        resultTwo: "The sensor can detect a hand or object within a certain range.",
+        resultThree: "The servo motor automatically moves the trash bin lid.",
+        resultFour: "The prototype demonstrates automation technology in everyday life.",
+        impactLabel: "Impact",
+        impactOne: "Promotes cleanliness: Reduces the need to touch the trash bin lid directly.",
+        impactTwo: "Helps keep hands clean: Reduces direct contact with the surface of the trash bin lid.",
+        impactThree: "Improves efficiency: Makes it easier to dispose of waste.",
+        impactFour: "Encourages innovation: Introduces the use of Arduino technology in everyday life.",
+        impactFive: "Builds technology awareness: Supports learning about sensors, microcontrollers, and automation systems.",
+        certificateEyebrow: "Learning journey",
         certificateTitle: "Certificate", certificateDate: "2026 · Seminar certificate", viewCertificate: "View certificate",
         contactEyebrow: "Let's talk", contactTitle: "Have an idea to share?",
         contactText: "I'm open to connecting, exchanging ideas, and learning together.", nameLabel: "Name", emailLabel: "Email",
